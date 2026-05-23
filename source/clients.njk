@@ -71,13 +71,27 @@ layout: article.njk
       }
     }
 
-    // On load: try to fetch documents (cookie may already be set)
+    async function fetchDocuments() {
+      const token = localStorage.getItem('portal_token');
+      if (!token) return null;
+
+      const res = await fetch('/api/documents', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+
+      if (!res.ok) {
+        localStorage.removeItem('portal_token');
+        return null;
+      }
+
+      return res.json();
+    }
+
     async function init() {
       try {
-        const res = await fetch('/api/documents');
-        if (res.ok) {
-          const { client, documents } = await res.json();
-          showPortal(client, documents);
+        const data = await fetchDocuments();
+        if (data) {
+          showPortal(data.client, data.documents);
         } else {
           showLogin();
         }
@@ -86,7 +100,6 @@ layout: article.njk
       }
     }
 
-    // Login
     $('login-btn').addEventListener('click', async () => {
       const password = $('password-input').value.trim();
       if (!password) return;
@@ -103,10 +116,10 @@ layout: article.njk
         });
 
         if (res.ok) {
-          const { name } = await res.json();
-          const docsRes = await fetch('/api/documents');
-          const { documents } = await docsRes.json();
-          showPortal(name, documents);
+          const { name, token } = await res.json();
+          localStorage.setItem('portal_token', token);
+          const data = await fetchDocuments();
+          showPortal(name, data?.documents ?? []);
         } else {
           $('error-msg').textContent = 'Incorrect password.';
           $('error-msg').style.display = 'block';
@@ -124,11 +137,10 @@ layout: article.njk
       if (e.key === 'Enter') $('login-btn').click();
     });
 
-    // Logout
-    $('logout-btn').addEventListener('click', async () => {
-      await fetch('/api/logout', { method: 'POST' });
-      showLogin();
+    $('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('portal_token');
       $('password-input').value = '';
+      showLogin();
     });
 
     init();
