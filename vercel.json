@@ -1,4 +1,0 @@
-{
-  "buildCommand": "npx @11ty/eleventy",
-  "outputDirectory": "public",
-}
