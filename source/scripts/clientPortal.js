@@ -54,15 +54,14 @@ function showPortal(name, documents) {
     list.appendChild(header);
 
     for (const doc of docs) {
+      console.log(doc);
       const li = document.createElement('li');
       li.className = 'doc-item';
-      li.innerHTML = `
-        <div class="doc-info">
+      li.innerHTML = `<div class="doc-info">
           <span class="doc-name">${doc.name}</span>
           <span class="doc-meta">${formatDate(doc.created_at)}</span>
         </div>
-        ${doc.url ? `
-          <a class="doc-download" href="${doc.url}" target="_blank" rel="noopener" title="Download ${doc.name}">
+        ${doc.url ? `<a class="doc-download" href="${doc.url}" target="_blank" rel="noopener" title="Download ${doc.name}">
             <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
               <path d="M12 3v13"/>
               <path d="M7 11l5 5 5-5"/>
