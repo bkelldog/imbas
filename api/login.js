@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
 
   const { data: clients, error } = await supabase
     .from('clients')
-    .select('id, name, password_hash');
+    .select('id, first_name, last_name, password_hash');
 
   if (error) {
     console.error(error);
@@ -41,10 +41,10 @@ module.exports = async (req, res) => {
   }
 
   const token = jwt.sign(
-    { clientId: matched.id, name: matched.name },
+    { clientId: matched.id, first_name: matched.first_name, last_name: matched.last_name },
     process.env.JWT_SECRET,
     { expiresIn: '7d' }
   );
 
-  return res.status(200).json({ success: true, name: matched.name, token });
+  return res.status(200).json({ success: true, first_name: matched.first_name, last_name: matched.last_name, token });
 };
