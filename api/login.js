@@ -1,0 +1,50 @@
+const { createClient } = require('@supabase/supabase-js');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_KEY
+);
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const { password } = req.body;
+  if (!password) {
+    return res.status(400).json({ error: 'Password required' });
+  }
+
+  const { data: clients, error } = await supabase
+    .from('clients')
+    .select('id, name, password_hash');
+
+  if (error) {
+    console.error(error);
+    return res.status(500).json({ error: 'Server error' });
+  }
+
+  let matched = null;
+  for (const client of clients) {
+    if (await bcrypt.compare(password, client.password_hash)) {
+      matched = client;
+      break;
+    }
+  }
+
+  if (!matched) {
+    // Consistent timing to resist enumeration
+    await bcrypt.hash('dummy', 12);
+    return res.status(401).json({ error: 'Invalid password' });
+  }
+
+  const token = jwt.sign(
+    { clientId: matched.id, name: matched.name },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+
+  return res.status(200).json({ success: true, name: matched.name, token });
+};

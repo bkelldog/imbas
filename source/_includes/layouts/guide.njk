@@ -8,12 +8,11 @@
 	{%  include 'components/header.njk' %}
 	<div class="guide-shell">
 	  <nav class="guide-sidebar">
-	    <p class="guide-sidebar__label">Guides</p>
 	    {% toc %}
 	  </nav>
 
 	  <article class="guide-content">
-		<a href="/guides/">← Back to Guides</a>
+		<a href="/guides/" style="text-decoration: none;">← Back to Guides</a>
 	    <h1>{{ title }}</h1>
 	    {% if description %}
 	      <p class="guide-content__lede">{{ description }}</p>
