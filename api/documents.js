@@ -28,29 +28,28 @@ module.exports = async (req, res) => {
     return res.status(401).json({ error: 'Session expired or invalid' });
   }
 
-  const { data: files, error } = await supabase.storage
-    .from('client-docs')
-    .list(payload.clientId, { sortBy: { column: 'created_at', order: 'desc' } });
+  const { data: documents, error } = await supabase
+    .rpc('get_client_documents', { p_client_id: payload.clientId });
 
   if (error) {
     console.error(error);
     return res.status(500).json({ error: 'Could not fetch documents' });
   }
 
-  if (!files || files.length === 0) {
+  if (!documents || documents.length === 0) {
     return res.status(200).json({ client: payload.name, documents: [] });
   }
 
   const signedUrls = await Promise.all(
-    files.map(async (file) => {
+    documents.map(async (doc) => {
       const { data } = await supabase.storage
         .from('client-docs')
-        .createSignedUrl(`${payload.clientId}/${file.name}`, 3600);
+        .createSignedUrl(doc.storage_path, 3600);
       return {
-        name: file.name,
+        name: doc.name,
         url: data?.signedUrl ?? null,
-        size: file.metadata?.size ?? null,
-        created_at: file.created_at,
+        category: doc.category,
+        created_at: doc.created_at,
       };
     })
   );

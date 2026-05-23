@@ -14,7 +14,7 @@
 
     function showLogin() {
       $('loading-msg').style.display = 'none';
-      $('login-view').style.display = 'block';
+      $('login-view').style.display = 'flex';
       $('portal-view').style.display = 'none';
     }
 
@@ -81,7 +81,6 @@
       if (!password) return;
 
       $('login-btn').disabled = true;
-      $('login-btn').textContent = 'Checking\u2026';
       $('error-msg').style.display = 'none';
 
       try {
