@@ -29,7 +29,9 @@ function showPortal(name, documents) {
   $('loading-msg').style.display = 'none';
   $('login-view').style.display = 'none';
   $('portal-view').style.display = 'block';
-  $('greeting').textContent = `Welcome, ${name}`;
+
+  const displayName = name || localStorage.getItem('user_name') || ' ';
+  $('greeting').textContent = `Welcome, ${displayName}`;
 
   const list = $('doc-list');
   list.innerHTML = '';
@@ -39,10 +41,10 @@ function showPortal(name, documents) {
     return;
   }
 
-  // Group by category
+  // Group by type
   const groups = {};
   for (const doc of documents) {
-    const type = doc.category || 'other';
+    const type = doc.type || 'other';
     if (!groups[type]) groups[type] = [];
     groups[type].push(doc);
   }
@@ -121,6 +123,7 @@ $('login-btn').addEventListener('click', async () => {
     if (res.ok) {
       const { first_name, token } = await res.json();
       localStorage.setItem('portal_token', token);
+      localStorage.setItem('user_name', first_name);
       const data = await fetchDocuments();
       showPortal(first_name, data?.documents ?? []);
     } else {
@@ -142,6 +145,7 @@ $('password-input').addEventListener('keydown', e => {
 
 $('logout-btn').addEventListener('click', () => {
   localStorage.removeItem('portal_token');
+  localStorage.removeItem('user_name');
   $('password-input').value = '';
   showLogin();
 });
