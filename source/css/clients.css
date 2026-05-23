@@ -1,3 +1,52 @@
+.doc-list {
+  list-style: none;
+  padding: 0;
+}
+
+.doc-type-header {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 1.5rem 0 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-type-header:first-child {
+  padding-top: 0;
+}
+
+.doc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.doc-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 22%;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.doc-download:hover {
+  background: var(--accent-hover);
+}
+
 .login-btn {
   width: 36px;
   height: 36px;

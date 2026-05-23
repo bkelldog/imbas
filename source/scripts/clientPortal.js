@@ -28,21 +28,43 @@
       list.innerHTML = '';
 
       if (documents.length === 0) {
-        list.innerHTML = '<p class="empty">No documents on file yet.</p>';
+        list.innerHTML = '<li class="empty">No documents on file yet.</li>';
         return;
       }
 
+      // Group by category
+      const groups = {};
       for (const doc of documents) {
-        const li = document.createElement('li');
-        li.className = 'doc-item';
-        li.innerHTML = `
-          <div>
-            <span class="doc-name">${doc.name}</span>
-            ${doc.url ? `<a class="doc-link" href="${doc.url}" target="_blank" rel="noopener">Download &rarr;</a>` : ''}
-          </div>
-          <span class="doc-meta">${formatSize(doc.size)}${doc.size && doc.created_at ? ' &middot; ' : ''}${formatDate(doc.created_at)}</span>
-        `;
-        list.appendChild(li);
+        const type = doc.category || 'other';
+        if (!groups[type]) groups[type] = [];
+        groups[type].push(doc);
+      }
+
+      for (const [type, docs] of Object.entries(groups)) {
+        const header = document.createElement('li');
+        header.className = 'doc-type-header';
+        header.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+        list.appendChild(header);
+
+        for (const doc of docs) {
+          const li = document.createElement('li');
+          li.className = 'doc-item';
+          li.innerHTML = `
+            <div class="doc-info">
+              <span class="doc-name">${doc.name}</span>
+              <span class="doc-meta">${formatDate(doc.created_at)}</span>
+            </div>
+            ${doc.url ? `
+              <a class="doc-download" href="${doc.url}" target="_blank" rel="noopener" title="Download ${doc.name}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                  <path d="M12 3v13"/>
+                  <path d="M7 11l5 5 5-5"/>
+                  <path d="M5 20h14"/>
+                </svg>
+              </a>` : ''}
+          `;
+          list.appendChild(li);
+        }
       }
     }
 
