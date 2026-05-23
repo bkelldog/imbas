@@ -1,6 +1,7 @@
 article {
 	max-width: 500px;
 	margin: 0 auto;
+	min-height: 80vh;
 }
 
 em {
