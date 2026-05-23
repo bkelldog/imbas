@@ -11,6 +11,7 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // Verify authenticated user
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.status(401).json({ error: 'Not authenticated' });
@@ -21,6 +22,7 @@ module.exports = async (req, res) => {
     return res.status(401).json({ error: 'Not authenticated' });
   }
 
+  // Verify active session
   let payload;
   try {
     payload = jwt.verify(token, process.env.JWT_SECRET);
@@ -28,6 +30,7 @@ module.exports = async (req, res) => {
     return res.status(401).json({ error: 'Session expired or invalid' });
   }
 
+  // Get documents by user ID, using Supabase RPC function
   const { data: documents, error } = await supabase
     .rpc('get_client_documents', { p_client_id: payload.clientId });
 
@@ -40,6 +43,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({ client: payload.name, documents: [] });
   }
 
+  // Return document data
   const signedUrls = await Promise.all(
     documents.map(async (doc) => {
       const { data } = await supabase.storage
@@ -48,7 +52,7 @@ module.exports = async (req, res) => {
       return {
         name: doc.name,
         url: data?.signedUrl ?? null,
-        category: doc.category,
+        type: doc.type,
         created_at: doc.created_at,
       };
     })
