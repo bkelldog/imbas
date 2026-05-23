@@ -2,9 +2,9 @@ footer {
 	align-items: center;
 	display: flex;
 	flex-direction: column;
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	margin: 3em auto 2em auto;
-	max-width: 800px;
+	max-width: 500px;
 }
 
 hr {

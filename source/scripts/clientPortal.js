@@ -135,7 +135,6 @@ $('login-btn').addEventListener('click', async () => {
     $('error-msg').style.display = 'block';
   } finally {
     $('login-btn').disabled = false;
-    $('login-btn').textContent = 'Enter';
   }
 });
 
