@@ -1,5 +1,6 @@
 ---
 layout: article.njk
+css: clients.css
 ---
 
 <main>
@@ -8,9 +9,13 @@ layout: article.njk
 
     <!-- Login form -->
     <div id="login-view">
-      <p>Enter your access password to view your documents.</p>
-      <input type="password" id="password-input" placeholder="Access password" autocomplete="current-password" />
-      <button id="login-btn">Enter</button>
+      <input type="password" id="password-input" placeholder="Password" autocomplete="current-password" />
+      <button class="login-btn" type="submit">
+        <!-- Paper airplane icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M2 21L23 12 2 3v7l15 2-15 2z"/>
+        </svg>
+      </button>
       <p class="error" id="error-msg" style="display:none;"></p>
     </div>
 
@@ -91,6 +96,7 @@ layout: article.njk
       try {
         const data = await fetchDocuments();
         if (data) {
+          console.log(data);
           showPortal(data.client, data.documents);
         } else {
           showLogin();
@@ -116,10 +122,10 @@ layout: article.njk
         });
 
         if (res.ok) {
-          const { name, token } = await res.json();
+          const { first_name, token } = await res.json();
           localStorage.setItem('portal_token', token);
           const data = await fetchDocuments();
-          showPortal(name, data?.documents ?? []);
+          showPortal(first_name, data?.documents ?? []);
         } else {
           $('error-msg').textContent = 'Incorrect password.';
           $('error-msg').style.display = 'block';

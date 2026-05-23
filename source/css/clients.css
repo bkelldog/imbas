@@ -1,0 +1,53 @@
+.login-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--red-type);
+  border: none;
+  border-radius: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.login-btn:hover {
+  background: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+.login-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.login-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: white;
+}
+
+#login-view {
+  display: flex;
+  flex-direction: row;
+  gap: 1em;
+  width: 100%;
+}
+
+#password-input {
+  border-right: none;
+  border-left: none;
+  border-width: 1px;
+  border-radius: 0;
+  flex: 1;
+}
+
+#password-input:focus {
+  outline: none;
+}
+
+#password-input:focus::placeholder {
+  color: transparent;
+}
