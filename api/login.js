@@ -13,7 +13,12 @@ module.exports = async (req, res) => {
   }
 
   const { password } = req.body;
-  if (!password) {
+  if (!password || typeof password !== 'string') {
+    return res.status(400).json({ error: 'Password required' });
+  }
+
+  const sanitized = password.trim().slice(0, 256);
+  if (!sanitized) {
     return res.status(400).json({ error: 'Password required' });
   }
 

@@ -19,6 +19,21 @@ function normalizeType(type) {
     .join(' ');
 }
 
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = String(str);
+  return div.innerHTML;
+}
+
+function isSafeUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function showLogin() {
   $('loading-msg').style.display = 'none';
   $('login-view').style.display = 'flex';
@@ -26,10 +41,12 @@ function showLogin() {
 }
 
 function showPortal(name, documents) {
+  // Hide all other UI
   $('loading-msg').style.display = 'none';
   $('login-view').style.display = 'none';
   $('portal-view').style.display = 'block';
 
+  // Calculate user's first name
   const displayName = name || localStorage.getItem('user_name') || ' ';
   $('greeting').textContent = `Welcome, ${displayName}`;
 
@@ -41,7 +58,7 @@ function showPortal(name, documents) {
     return;
   }
 
-  // Group by type
+  // Group fetched documents by type
   const groups = {};
   for (const doc of documents) {
     const type = doc.type || 'other';
@@ -49,21 +66,24 @@ function showPortal(name, documents) {
     groups[type].push(doc);
   }
 
+  // Build list of documents
   for (const [type, docs] of Object.entries(groups)) {
+    // Build group header
     const header = document.createElement('li');
     header.className = 'doc-type-header';
     header.textContent = normalizeType(type);
     list.appendChild(header);
 
     for (const doc of docs) {
-      console.log(doc);
+      // Build list item for each document, consisting of
+      // title, date created, and download button.
       const li = document.createElement('li');
       li.className = 'doc-item';
       li.innerHTML = `<div class="doc-info">
-          <span class="doc-name">${doc.name}</span>
-          <span class="doc-meta">${formatDate(doc.created_at)}</span>
+          <span class="doc-name">${escapeHtml(doc.name)}</span>
+          <span class="doc-meta">${escapeHtml(formatDate(doc.created_at))}</span>
         </div>
-        ${doc.url ? `<a class="doc-download" href="${doc.url}" target="_blank" rel="noopener" title="Download ${doc.name}">
+        ${doc.url && isSafeUrl(doc.url) ? `<a class="doc-download" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" title="Download ${escapeHtml(doc.name)}">
             <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
               <path d="M12 3v13"/>
               <path d="M7 11l5 5 5-5"/>
@@ -93,10 +113,15 @@ async function fetchDocuments() {
 }
 
 async function init() {
+  // Show loading bar while initial data is fetched
+  $('loading-msg').style.display = 'block';
+  $('login-view').style.display = 'none';
+  $('portal-view').style.display = 'none';
+
   try {
+    // If data returns, we have a valid user and active session.
     const data = await fetchDocuments();
     if (data) {
-      console.log(data);
       showPortal(data.client, data.documents);
     } else {
       showLogin();
