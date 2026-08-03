@@ -3,17 +3,16 @@
   "description": "When Your Hardware is Stuck, We Get it Moving",
   "metadataDescription": "Hardware Outsourcing and Validation for Startups",
   "author": "Will Kelly",
-  "email": "will@imbashardtech.com",
+  "email": "will@imbas.tech",
   "phone": "+19012315549",
   "language": "en",
-  "baseUrl": "https://imbashardtech.com",
+  "baseUrl": "https://imbas.tech",
   "favicon": "/assets/awen-on-white.png",
   "socialMediaCard": "",
   "navLinks": [
     { "text": "Home", "url": "/" },
     { "text": "About", "url": "/about/" },
     { "text": "Our Work", "url": "/work/" },
-    { "text": "Clients", "url": "/clients/" },
     { "text": "Contact", "url": "/contact/" }
   ],
   "web3formsKey": "e2df6fb6-c3e8-4e3b-933a-797bcf3876d4"

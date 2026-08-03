@@ -67,3 +67,7 @@
 #project-description:focus {
 	outline: none;
 }
+
+footer {
+	margin-top: 0 !important;
+}
