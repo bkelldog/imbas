@@ -1,14 +1,14 @@
 {
-  "title": "Imbas Hard Tech",
+  "title": "Imbas Technologies",
   "description": "When Your Hardware is Stuck, We Get it Moving",
-  "metadataDescription": "Hardware Outsourcing and Validation for Startups",
+  "metadataDescription": "Hardware engineering and RF consulting for teams whose product is stuck — design, validation, and field support.",
   "author": "Will Kelly",
   "email": "will@imbas.tech",
   "phone": "+19012315549",
   "language": "en",
   "baseUrl": "https://imbas.tech",
   "favicon": "/assets/awen-on-white.png",
-  "socialMediaCard": "",
+  "socialMediaCard": "/assets/awen-on-white.png",
   "navLinks": [
     { "text": "Home", "url": "/" },
     { "text": "About", "url": "/about/" },

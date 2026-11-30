@@ -1,8 +1,10 @@
 ---
 layout: article.njk
+title: About
+description: Imbas Technologies is an electronics consulting practice. The name Imbas comes from Old Irish for enlightenment or inspiration — the merger of art and engineering.
 ---
 
-### Artists, Engineers, Builders
+# Artists, Engineers, Builders
 
 {{ site.title }} is an electronics consulting and contracting firm that has often been a hardware partner for technical founders. We are a small team of tech experts who *left the corporate world* and now help businesses enhance their existing systems or build new ones from the ground up. We take on a small number of jobs at a time and give our *full efforts* to each one.
 
