@@ -1,8 +1,8 @@
 ---
 layout: article.njk
 permalink: /work/
-title: Our Work
-description: Case studies from Imbas Technologies — a cell antenna beamformer, an RF diode switch, a medical headset power supply, and a complete consumer product build.
+title: Our Track Record
+description: "Case studies of past work, from a cell antenna beamformer and an RF diode switch to a medical headset supply and a timer for new mothers."
 ---
 
 # Our Track Record

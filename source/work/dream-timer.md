@@ -4,8 +4,8 @@ title: The Dream Timer
 image: "pcb.webp"
 imageTransform: "translateY(-50px)"
 next: "cell-antenna"
-description: "Imbas Technologies designed, prototyped, and took to production a day-and-night timer and clock for a product line that helps new mothers."
-imageAlt: "Printed circuit board for the Dream Timer prototype"
+description: "We made a night clock and a day timer so a new mother could track her baby's sleep, and took it from an ESP32 breadboard to a production board and enclosure."
+imageAlt: "Dream Timer prototype board"
 ---
 
 # The Dream Timer
@@ -14,7 +14,7 @@ We were hired by a woman making a suite of electronic devices to *help new mothe
 
 The most crucial first step of building a complete product is listening to the client diligently, and recording all system requirements. Too often contractors fulfill the requirements to find out that the *client wanted something else* which was never explained. We want to avoid that scenario at all costs, so we and the client rigorously defined the system's behavior from the beginning and reevaluated things once a prototype was done.
 
-{% woodcut "pcb.webp", "scale(0.8) translateY(-100px)", "Printed circuit board for the Dream Timer prototype" %}
+{% woodcut "pcb.webp", "scale(0.8) translateY(-100px)", "Dream Timer prototype board" %}
 
 The prototype was a breadboard built with an ESP32 as microcontroller, connected to a series of LEDs and switches. We built it, programmed it, tested it, and had it in the client's hands within three days. With a proof of concept done, we moved on to designing the PCB and the plastic housing. We also switched to *cheaper and smaller components*, like swapping the ESP32 microcontroller for the easier [CH32V003](https://wch-ic.com/products/CH32V003.html) RISC-V controller from WCH, and replacing the ESP32's wifi card with an [ESP8684-WROOM-02C](https://documentation.espressif.com/esp8684-wroom-02c_datasheet_en.pdf) (also made by [Espressif](https://www.espressif.com)).
 

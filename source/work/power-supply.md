@@ -4,8 +4,8 @@ title: Medical Headset Power Supply
 image: "power-supply.png"
 imageTransform: "translateY(-60px) skew(2deg)"
 next: "diode-switch"
-description: "Imbas Technologies redesigned a medical headset's power and battery architecture so the supply would fit, stay safe, and reach an investor MVP."
-imageAlt: "Power supply circuit board for a medical headset"
+description: "A pre-seed startup needed the power supply and battery for a medical headset. It would not fit, so we moved the AC circuit to a wall charger and powered the MVP."
+imageAlt: "Power supply board for the medical headset"
 ---
 
 # Medical Headset Power Supply
@@ -14,7 +14,7 @@ We partnered with a *pre-seed startup* to help build part of their medical devic
 
 This project had *tight restrictions* on board size and weight, and wasn't so tight on costs. To fit in the established form factor, we were told the entire power system and battery had to fit in a volume at least as small as 60mm x 150mm x 40mm, and weight less than 12oz. The circuit had to output a steady 5V @ 150mA from battery and mains power. These were our *general limiting factors*.
 
-{% woodcut "power-supply.png", "translateY(-60px) skew(2deg)", "Power supply circuit board for a medical headset" %}
+{% woodcut "power-supply.png", "translateY(-60px) skew(2deg)", "Power supply board for the medical headset" %}
 
 Power supply design is a well-established field and seems simple to many young engineers. Perfecting the output voltage and current, however, is a *more precise art* where the parameters of each component must be finely tuned. A proper battery could basically feed right into the main circuit with few intermediate steps, but if connected to wall power, a *larger circuit would be necessary*, along with hefty transformers, capacitors, and a battery charging IC that adds complexity. The allotted space was getting cramped.
 
