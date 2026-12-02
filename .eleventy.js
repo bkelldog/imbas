@@ -5,6 +5,13 @@ const markdownItAnchor = require("markdown-it-anchor");
 const md = new markdownIt();
 const makeToc = require("./lib/shortcodes/toc");
 
+function escapeAttr(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+}
+
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "source/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "source/css": "css" });
@@ -27,9 +34,17 @@ module.exports = function (eleventyConfig) {
     return fs.readFileSync(filepath, "utf8");
   });
 
-  eleventyConfig.addShortcode("woodcut", function(filename, transform="") {
+  eleventyConfig.addShortcode("woodcut", function(filename, transform="", alt="") {
     const src = `/assets/${filename}`;
-    return `<div class="woodcut-frame"><img class="woodcut" src="${src}" style="transform: ${transform}"></div>`;
+    const style = transform ? ` style="transform: ${escapeAttr(transform)}"` : "";
+    return `<div class="woodcut-frame"><img class="woodcut" src="${src}" alt="${escapeAttr(alt)}"${style}></div>`;
+  });
+
+  eleventyConfig.addFilter("isoDate", (date) => {
+    if (!date) return "";
+    const d = new Date(date);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toISOString().slice(0, 10);
   });
   
   eleventyConfig.addFilter("formatPhoneNumber", (phone) => {

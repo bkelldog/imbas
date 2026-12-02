@@ -1,7 +1,7 @@
 {% set contactLabel = contactLabel | default("What are you building?") %}
 <div class="contact-form" id="contact-form" data-w3f-key="{{ site.web3formsKey }}">
   <link rel="stylesheet" href="/css/contact.css">
-  <label for="project">{{ contactLabel }}</label>
+  <label for="project-description">{{ contactLabel }}</label>
   <textarea id="project-description" name="message" rows="3"></textarea>
 
   <div class="email-row flex-row gap-10">
@@ -18,7 +18,10 @@
 
   <div class="email-fallback flex-column">
     <span class="align-self-left">Write to our point of contact directly,</span>
-    <a href="mailto:{{ site.email }}" class="align-self-center">will@imbashardtech.com</a>
+    <a href="mailto:{{ site.email }}" class="align-self-center">{{ site.email }}</a>
+    {% if showPhone %}
+    <a href="tel:{{ site.phone }}" class="align-self-center">{{ site.phone | formatPhoneNumber }}</a>
+    {% endif %}
     <span class="align-self-right">We read and respond to every email.</span>
   </div>
 </div>

@@ -1,8 +1,8 @@
 <header>
 	<link rel="stylesheet" href="/css/header.css">
 	<div id="header-left" class="flex-row align-center">
-		<a href="/" class="header-logo flex-row align-center">
-			{% svg "awen.svg" %}
+		<a href="/" class="header-logo flex-row align-center" aria-label="Home">
+			<span aria-hidden="true">{% svg "awen.svg" %}</span>
 		</a>
 		{%  if page.url !== "/" %}
 		<a href="/" class="header-title">{{ site.title }}</a>

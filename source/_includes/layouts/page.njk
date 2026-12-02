@@ -3,30 +3,45 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    {%  if ".tech" in page.url %}
-      <title>Imbas Technologies</title>
-    {%  else %}
-      <title>{{ site.title }}</title>
-    {%  endif %}
+    {% if metaTitle %}
+      {% set pageTitle = metaTitle %}
+    {% elif title %}
+      {% set pageTitle = title + " | " + site.title %}
+    {% else %}
+      {% set pageTitle = site.title %}
+    {% endif %}
+    {% set pageDescription = description or site.metadataDescription %}
+    {% set pageUrl = site.baseUrl + page.url %}
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    {% if noindex %}
+    <meta name="robots" content="noindex">
+    {% else %}
+    <link rel="canonical" href="{{ pageUrl }}">
+    {% endif %}
     <link rel="stylesheet" href="/css/global.css">
-    <link rel="icon" type="image/svg+xml" href="{{ site.favicon }}">
+    <link rel="icon" type="image/png" href="{{ site.favicon }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ site.favicon }}">
 
-    <meta property="og:title" content="{{ site.title }}">
+    <meta property="og:title" content="{{ pageTitle }}">
     <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:description" content="{{ site.metadataDescription }}">
-    <meta property="og:image" content="{{ site.socialMediaCard }}">
-    <meta property="og:url" content="{{ site.url }}">
+    <meta property="og:description" content="{{ pageDescription }}">
+    {% if site.socialMediaCard %}
+    <meta property="og:image" content="{{ site.baseUrl }}{{ site.socialMediaCard }}">
+    {% endif %}
+    <meta property="og:url" content="{{ pageUrl }}">
     <meta property="og:type" content="website">
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="{{ site.twitter_handle }}">
-    <meta name="twitter:title" content="{{ site.title }}">
-    <meta name="twitter:creator" content="{{ site.author }}">
-    <meta name="twitter:description" content="{{ site.metadataDescription }}">
-    <meta name="twitter:image" content="{{ site.socialMediaCard }}">
+    <meta name="twitter:card" content="{{ 'summary_large_image' if site.socialMediaCard else 'summary' }}">
+    <meta name="twitter:title" content="{{ pageTitle }}">
+    <meta name="twitter:description" content="{{ pageDescription }}">
+    {% if site.socialMediaCard %}
+    <meta name="twitter:image" content="{{ site.baseUrl }}{{ site.socialMediaCard }}">
+    {% endif %}
 
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
     {% block head %}{% endblock %}
 
