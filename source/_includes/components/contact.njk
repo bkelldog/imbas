@@ -18,10 +18,8 @@
 
   <div class="email-fallback flex-column">
     <span class="align-self-left">Write to our point of contact directly,</span>
-    <a href="mailto:{{ site.email }}" class="align-self-center">{{ site.email }}</a>
-    {% if showPhone %}
-    <a href="tel:{{ site.phone }}" class="align-self-center">{{ site.phone | formatPhoneNumber }}</a>
-    {% endif %}
+    <a href="mailto:{{ site.email }}" class="align-self-center">{{ site.email }}</a>{% if showPhone %}
+    <a href="tel:{{ site.phone }}" class="align-self-center">{{ site.phone | formatPhoneNumber }}</a>{% endif %}
     <span class="align-self-right">We read and respond to every email.</span>
   </div>
 </div>
